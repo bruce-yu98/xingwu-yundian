@@ -478,8 +478,17 @@
   #splash { position:fixed; inset:0; z-index:56; overflow:hidden;
     display:flex; align-items:center; justify-content:center; text-align:center;
     background:linear-gradient(180deg,#7fc4f2,#c3e6fa 40%,#ffe3f0 78%,#ffc7de);
-    transition:opacity .7s ease, transform .7s ease; }
-  #splash.leaving { opacity:0; transform:scale(1.07); pointer-events:none; }
+    transition:opacity 1.25s cubic-bezier(.22,.61,.21,1), transform 1.25s cubic-bezier(.22,.61,.21,1);
+    will-change:opacity, transform; }
+  /* 点「进入灵境」后缓慢推近 + 淡出（约 1.25s），期间挡住地图点击，防误触 */
+  #splash.leaving { opacity:0; transform:scale(1.08); }
+  #splashInner, #splashFx { transition:opacity .95s ease, transform 1.25s cubic-bezier(.22,.61,.21,1); will-change:opacity, transform; }
+  #splash.leaving #splashInner { opacity:0; transform:translateY(-12px) scale(1.03); }
+  /* 星光/花瓣在离场时加速上飘 */
+  #splash.leaving #splashFx { transform:translateY(-4vh) scale(1.05); }
+  /* 地图主页面同步淡入，轻微回落到原位 */
+  body.mapEntering #stage { animation:mapFadeIn 1.25s cubic-bezier(.22,.61,.21,1) both; }
+  @keyframes mapFadeIn { from{ opacity:.3; transform:scale(1.035);} to{ opacity:1; transform:scale(1);} }
   #splashBg { position:absolute; inset:-3%; pointer-events:none;
     background:url(assets/ae5e311c78e.jpg) center/cover no-repeat;
     filter:saturate(1.12) contrast(1.05) brightness(1.04);
@@ -532,7 +541,10 @@
     background:linear-gradient(160deg,#ffc2dc,#f268a8 58%,#e04e92);
     border:2px solid rgba(255,255,255,.95);
     box-shadow:0 18px 42px rgba(226,78,146,.55), inset 0 2px 0 rgba(255,255,255,.75), 0 0 0 0 rgba(255,179,209,.55);
+    transition:transform .18s ease, filter .18s ease;
     animation:splashFadeUp 1.2s ease .95s both, enterPulse 2s ease-in-out 2.2s infinite; }
+  #enterBtn.pressed { transform:scale(.95); filter:brightness(1.08) saturate(1.1); animation:none; opacity:1; }
+  #enterBtn:disabled { cursor:default; }
   @keyframes enterPulse {
     0%,100%{ box-shadow:0 18px 42px rgba(226,78,146,.55), inset 0 2px 0 rgba(255,255,255,.75), 0 0 0 0 rgba(255,179,209,.5);}
     50%{ box-shadow:0 18px 48px rgba(226,78,146,.75), inset 0 2px 0 rgba(255,255,255,.75), 0 0 0 13px rgba(255,179,209,0);} }
@@ -547,8 +559,8 @@
     .node img.starImg, .node .starGlow, .node .portal, .node .pulseRing, .node .guideTag,
     .routeBase, .routeDone, #guideGo, #guideCard img.gStar, .levelHead img.star,
     #loading img, .paneEmpty img, .recDot i, .pane.replaying .demoStage img { animation:none; }
-    #bubble, #loading, #splash { transition:none; }
-    #splashBg, #splashStar, #splashTitle, #enterBtn, .splashDot { animation:none; }
+    #bubble, #loading, #splash, #splashInner, #splashFx, #enterBtn { transition:none; }
+    #splashBg, #splashStar, #splashTitle, #enterBtn, .splashDot, body.mapEntering #stage { animation:none; }
     .splashDot { display:none; }
   }
 </style>
@@ -1620,7 +1632,8 @@ var CODEX_SCRIPT = [
 '  HUD 贴顶边、指引卡贴底边、按钮贴边，适配桌面与手机横竖屏（竖屏星星上移、横屏压缩指引）。',
 '- 右上角全屏按钮调用 requestFullscreen 进入/退出全屏；不支持时给出提示，页面本身已占满窗口。',
 '- 开屏：全屏超清场景 cover + 缓慢推近 + 星光花瓣粒子，艺术字「星舞云端 · 灵境花园」',
-'  （书法体字体栈 + 渐变描金发光 + 字距展开动画），「进入灵境」按钮淡出进地图。',
+'  （书法体字体栈 + 渐变描金发光 + 字距展开动画）。点「进入灵境」先有按下反馈并防重复点击，',
+'  再用约 1.25s 缓慢推近（scale 1→1.08）淡出、粒子加速上飘，地图同步淡入，不要瞬间切页。',
 '- 地图缩放：滚轮以指针为中心缩放、拖动平移；手机双指捏合、单指拖动；范围 0.7–2.5，',
 '  星星/通道/路线随地图一起变换，拖动与点击进关严格区分；右侧 + / − / 复位按钮。',
 '- 无外部 CDN 依赖（系统字体栈兜底），资源本地加载；导出分享时把资源内嵌/随包交付即可离线打开，手机竖横屏完整适配。',
@@ -1892,15 +1905,26 @@ window.addEventListener('resize', applyMap);
     }
   }
   var splash = document.getElementById('splash');
-  document.getElementById('enterBtn').addEventListener('click', function(){
+  var enterBtn = document.getElementById('enterBtn');
+  var entering = false;
+  enterBtn.addEventListener('click', function(){
+    if (entering) return;               /* 防重复点击 */
+    entering = true;
+    enterBtn.disabled = true;
+    enterBtn.classList.add('pressed');  /* 先给轻微按下反馈 */
     ensureAudio(); fanfare();
-    var r = this.getBoundingClientRect();
+    var r = enterBtn.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, 34);
-    splash.classList.add('leaving');
+    /* 按下反馈停留一瞬，再用约 1.25s 缓慢推近淡出、地图同步淡入 */
     setTimeout(function(){
-      splash.style.display = 'none';
-      say('沿着星光通道，点第 1 颗星星开始吧 · 滚轮或双指可缩放地图', 3600);
-    }, reduced ? 60 : 720);
+      splash.classList.add('leaving');
+      document.body.classList.add('mapEntering');
+      setTimeout(function(){
+        splash.style.display = 'none';
+        document.body.classList.remove('mapEntering');
+        say('沿着星光通道，点第 1 颗星星开始吧 · 滚轮或双指可缩放地图', 3600);
+      }, reduced ? 60 : 1300);
+    }, reduced ? 0 : 170);
   });
 })();
 

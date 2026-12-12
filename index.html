@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
+
+
 <title>星舞云端 · 灵境花园</title>
 <style>
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -555,6 +557,144 @@
     #splashRule { margin-top:9px; }
   }
 
+  /* ---------- 手机横屏（矮高度）适配：开屏 / 地图 / 跟练 / 拼图完整显示 ---------- */
+  @media (orientation:landscape) and (max-height:560px) {
+    /* 顶栏压缩：隐藏导出与副标题，全屏只留图标，给地图让出纵向空间 */
+    #topBar { top:calc(7px + env(safe-area-inset-top,0px));
+      left:calc(10px + env(safe-area-inset-left,0px));
+      right:calc(10px + env(safe-area-inset-right,0px)); gap:8px; }
+    #hud { padding:6px 14px; gap:10px; border-radius:18px; }
+    #hud h1 { font-size:17px; letter-spacing:.16em; }
+    #hud p { display:none; }
+    #progress { font-size:13.5px; padding:3px 11px 3px 6px; }
+    #progress img { width:25px; height:22px; }
+    .topBtn { min-width:44px; min-height:42px; padding:5px 11px; font-size:14px; border-radius:18px; }
+    #exportBtn { display:none; }
+    #fullscreenBtn .fsText { display:none; }
+    #soundBtn { font-size:19px; }
+    #mapHint { display:none; }
+    #bubble { top:60px; font-size:14.5px; padding:9px 16px; max-width:92vw; }
+    /* 缩放按钮贴右上、避开刘海安全区，不压第 3 颗星 */
+    #zoomBar { right:calc(10px + env(safe-area-inset-right,0px));
+      top:calc(58px + env(safe-area-inset-top,0px)); gap:6px; }
+    .zoomBtn { width:40px; height:40px; font-size:20px; }
+    #zoomReset { font-size:11px; }
+    /* 星星标签紧凑，三颗星与路线完整可见可点 */
+    .node .nodeLabel { padding:4px 10px 5px; margin-top:5px; }
+    .nodeLabel b { font-size:12.5px; letter-spacing:.02em; }
+    .nodeLabel span { font-size:10.5px; }
+    .node .badge { min-width:29px; height:29px; font-size:13px; }
+    .guideTag span { font-size:12px; padding:4px 11px; }
+    /* 指引卡单行紧凑，不遮星星 */
+    #guideCard { flex-wrap:nowrap; gap:13px; padding:9px 15px; border-radius:20px;
+      left:calc(10px + env(safe-area-inset-left,0px));
+      right:calc(10px + env(safe-area-inset-right,0px));
+      bottom:calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #guideCard img.gStar { width:42px; height:38px; }
+    .guideMain h2 { font-size:16.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .guideMain .task { font-size:13px; line-height:1.45; margin-top:1px;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .guideSteps { flex-wrap:nowrap; overflow:hidden; margin-top:6px; gap:6px; }
+    .gStep { font-size:12px; padding:4px 10px 4px 5px; white-space:nowrap; }
+    .gStep i { width:20px; height:20px; font-size:11.5px; }
+    .gArrow { font-size:14px; }
+    #guideGo { width:auto; min-height:48px; padding:8px 22px; font-size:16px; white-space:nowrap; }
+    /* 开屏：按高度缩放，标题/按钮居中不溢出，左右避刘海 */
+    #splashInner { padding:10px calc(18px + env(safe-area-inset-right,0px))
+      calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))
+      calc(18px + env(safe-area-inset-left,0px)); }
+    #splashStar { width:clamp(54px,16dvh,84px); }
+    #splashTitle { font-size:clamp(34px,11dvh,54px); letter-spacing:.08em; text-indent:.08em; }
+    #splashRule { margin-top:8px; width:min(58vw,380px); }
+    #enterBtn { margin-top:clamp(14px,4dvh,22px); min-height:50px; padding:8px 42px;
+      font-size:clamp(20px,6dvh,26px); }
+    #loading img { width:84px; height:75px; }
+    #loading h2 { font-size:22px; }
+    /* 关卡面板：贴边、安全区、内部滚动兜底 */
+    .sheet { padding:6px calc(6px + env(safe-area-inset-right,0px))
+      calc(6px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))
+      calc(6px + env(safe-area-inset-left,0px)); }
+    .sheetCard { width:min(98vw,1020px); max-height:calc(100dvh - 12px); border-radius:24px;
+      padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    .sheetCard h2 { font-size:19px; }
+    .sheetCard .sub { font-size:13px; line-height:1.5; }
+    .levelHead { gap:11px; padding-right:46px; }
+    .levelHead img.star { width:46px; height:41px; }
+    .sheetCloseX { width:40px; height:40px; top:8px; right:8px; font-size:17px; }
+    .stepGuide { margin:8px 0 2px; gap:6px; }
+    .sheetBtns { margin-top:10px; gap:9px; }
+    .sheetBtns button, .sheetBtns a.btnLink { flex:1 1 140px; min-height:48px; font-size:15.5px; }
+    .fieldRow { grid-template-columns:120px 1fr; }
+    #scriptText { height:min(36dvh,300px); }
+    /* 分屏跟练：左右分屏按高度限高，标题行与步骤并排，时长与坚持条并排，尽量一屏看全 */
+    #levelCard:has(> .splitWrap) { display:grid; align-items:start; column-gap:14px;
+      grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); }
+    #levelCard:has(> .splitWrap) > .levelHead { grid-column:1; grid-row:1; padding-right:0; }
+    #levelCard:has(> .splitWrap) > .stepGuide { grid-column:2; grid-row:1; margin:4px 0 0; align-self:center; }
+    #levelCard:has(> .splitWrap) > .splitWrap { grid-column:1 / -1; grid-row:2; }
+    #levelCard:has(> .splitWrap) > .durChips { grid-column:1; grid-row:3; }
+    #levelCard:has(> .splitWrap) > .holdBar { grid-column:2; grid-row:3; }
+    #levelCard:has(> .splitWrap) > #failNotice { grid-column:1 / -1; grid-row:4; }
+    #levelCard:has(> .splitWrap) > #camNotice { grid-column:1 / -1; grid-row:5; }
+    #levelCard:has(> .splitWrap) > #selfCheck { grid-column:1 / -1; grid-row:6; }
+    #levelCard:has(> .splitWrap) > #replayWrap { grid-column:1 / -1; grid-row:7; }
+    #levelCard:has(> .splitWrap) > #followBtns { grid-column:1 / -1; grid-row:8; }
+    #levelCard:has(> .splitWrap) > details.spec { grid-column:1 / -1; grid-row:9; }
+    .splitWrap { grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+    .pane { aspect-ratio:auto; height:min(40dvh,250px); border-radius:20px; }
+    .demoStage.wide { width:auto; height:100%; }
+    .paneTag { left:8px; top:8px; padding:5px 11px; font-size:12.5px; }
+    .replayBadge { right:8px; top:8px; padding:5px 11px; font-size:12.5px; }
+    .recDot { right:8px; top:8px; padding:5px 11px; font-size:12.5px; }
+    .demoCaption { left:8px; right:8px; bottom:8px; padding:5px 10px; font-size:12px; line-height:1.45; }
+    .paneEmpty { gap:6px; padding:12px; }
+    .paneEmpty img { width:52px; height:46px; }
+    .paneEmpty b { font-size:16px; }
+    .paneEmpty p { font-size:12.5px; line-height:1.55; }
+    .countNum { font-size:56px; }
+    .countWord { font-size:16px; }
+    .durChips { margin-top:10px; gap:7px; align-self:center; }
+    .durChips .lab { font-size:14px; }
+    .durChip { min-height:42px; padding:5px 16px; font-size:14.5px; }
+    .holdBar { margin-top:10px; padding:9px 13px; gap:11px; border-radius:20px; }
+    .ringWrap, .ringWrap svg { width:56px; height:56px; }
+    .ringNum { font-size:19px; }
+    .holdTxt b { font-size:15.5px; }
+    .holdTxt span { font-size:12.5px; line-height:1.5; }
+    .notice { margin-top:10px; padding:10px 14px; font-size:14px; }
+    .notice.big { font-size:16.5px; }
+    .selfCheck { margin-top:10px; padding:12px 14px 10px; }
+    .checkBtn { padding:9px 13px; margin-top:7px; }
+    .replayWrap { margin-top:10px; }
+    .replayWrap video { width:min(100%,420px); }
+    /* 拼图：底板按高度限宽，右侧预览/进度/提示与拼图托盘并排，完整显示可拖 */
+    .puzzleWrap { grid-template-columns:minmax(0,52dvh) minmax(0,1fr); gap:14px; margin-top:8px; }
+    .board { width:100%; max-width:none; margin:0; }
+    .traySide { display:grid; align-items:start; column-gap:14px;
+      grid-template-columns:minmax(0,1fr) minmax(0,auto); }
+    .previewRow { grid-column:1; grid-row:1; gap:10px; }
+    .previewRow img { width:54px; height:54px; border-radius:14px; }
+    .previewRow b { font-size:15px; }
+    .previewRow span { font-size:12.5px; line-height:1.55; }
+    .tray { grid-column:2; grid-row:1 / span 3; width:min(50dvh,220px); gap:7px; margin-top:0; }
+    .puzzleProgress { grid-column:1; grid-row:2; margin-top:10px; font-size:13.5px; }
+    .puzzleProgress .pStars { font-size:18px; }
+    .puzzleMsg { grid-column:1; grid-row:3; margin-top:8px; padding:9px 12px; min-height:0; font-size:13.5px; }
+  }
+  /* 极矮横屏（小屏手机横置）：再收一档 */
+  @media (orientation:landscape) and (max-height:360px) {
+    #guideCard img.gStar { width:34px; height:30px; }
+    .guideMain .task, .guideSteps { display:none; }
+    #guideGo { min-height:44px; font-size:15px; padding:7px 18px; }
+    #splashStar { width:48px; }
+    #splashTitle { font-size:clamp(30px,10dvh,40px); }
+    #enterBtn { min-height:46px; margin-top:12px; }
+    .levelHead .sub { display:none; }
+    .pane { height:min(36dvh,220px); }
+    .puzzleWrap { grid-template-columns:minmax(0,48dvh) minmax(0,1fr); }
+    .tray { width:min(46dvh,200px); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .node img.starImg, .node .starGlow, .node .portal, .node .pulseRing, .node .guideTag,
     .routeBase, .routeDone, #guideGo, #guideCard img.gStar, .levelHead img.star,
@@ -588,7 +728,7 @@ document.addEventListener('DOMContentLoaded',function(){css();fix(document);new 
     <div class="topBtns">
       <button id="exportBtn" class="topBtn glass" aria-label="导出可用于 Codex 和 ChatGPT 的脚本">导出脚本 ↓</button>
       <button id="fullscreenBtn" class="topBtn glass" aria-label="全屏显示" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="fsText">全屏</span></button>
-      <button id="soundBtn" class="topBtn glass" aria-label="开关声音" aria-pressed="true">♪</button>
+      <button id="soundBtn" class="topBtn glass" aria-label="关闭背景音乐" aria-pressed="true" title="背景音乐开关">♪</button>
       <button id="infoBtn" class="topBtn glass" aria-label="玩法和关键词">?</button>
     </div>
   </div>
@@ -653,6 +793,8 @@ document.addEventListener('DOMContentLoaded',function(){css();fix(document);new 
       <span class="chip">wrong-slot highlight 放错高亮正确槽位</span>
       <span class="chip">no-camera fallback 无相机练习模式</span>
       <span class="chip">splash screen 艺术字开屏</span>
+      <span class="chip">WebAudio BGM 程序化轻音乐</span>
+      <span class="chip">landscape 手机横屏适配</span>
       <span class="chip">wheel / pinch zoom 滚轮双指缩放</span>
       <span class="chip">drag pan 拖动平移地图</span>
       <span class="chip">no CDN 无外部 CDN 依赖</span>
@@ -757,6 +899,150 @@ function popSound(){ tone(740,0,0.16,0.1); tone(990,0.07,0.2,0.08); }
 function softNo(){ tone(392,0,0.25,0.09); tone(330,0.12,0.3,0.08); }
 function fanfare(){ [0,1,2,3,4].forEach(function(n){ tone(PENTA[n+2], n*0.13, 0.55, 0.16); }); }
 
+/* ================= 背景音乐：WebAudio 程序化合成（无外部音频文件） =================
+   五声音阶慢速稀疏的钢琴/风铃旋律 + 柔和 pad 铺底 + 低音根音，
+   4 小节和声循环（Cmaj9–Am9–Fmaj9–G6/9），调度器提前排音、无缝衔接，
+   像微风拂过心灵。音量低（约 0.22），淡入淡出；跟练倒数/录制时自动降低，
+   切到后台暂停、回来恢复。首次点击（进入灵境或任意首次交互）才启动。 */
+var BGM_VOL = 0.22, BGM_DUCK_VOL = 0.055, BGM_BAR = 4.8;
+var BGM_CHORDS = [
+  { bass:48, pad:[55,59,62,64], mel:[76,0,79,0,81,0,79,0] },
+  { bass:45, pad:[52,55,59,60], mel:[81,0,79,76,0,74,0,0] },
+  { bass:41, pad:[57,60,64,67], mel:[76,0,79,0,84,0,81,79] },
+  { bass:43, pad:[50,55,59,64], mel:[79,0,76,74,0,72,0,0] }
+];
+var bgm = { started:false, playing:false, ducked:false, pausedHidden:false,
+  timer:null, nextBar:0, bar:0, gain:null, padFilter:null, melodyBus:null };
+window.__bgm = bgm; /* 供验收探针读取播放状态 */
+function mtof(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+function bgmTargetVol(){
+  if (!soundOn || document.hidden) return 0.0001;
+  return bgm.ducked ? BGM_DUCK_VOL : BGM_VOL;
+}
+function applyBgmVolume(sec){
+  if (!bgm.gain || !audioCtx) return;
+  var t = audioCtx.currentTime;
+  bgm.gain.gain.cancelScheduledValues(t);
+  bgm.gain.gain.setTargetAtTime(bgmTargetVol(), t, Math.max(0.05, (sec || 1.2) / 3));
+}
+function initBgmNodes(){
+  if (bgm.gain || !audioCtx) return;
+  var comp = audioCtx.createDynamicsCompressor();
+  comp.threshold.value = -24; comp.ratio.value = 4;
+  comp.connect(audioCtx.destination);
+  bgm.gain = audioCtx.createGain();
+  bgm.gain.gain.value = 0.0001;
+  bgm.gain.connect(comp);
+  bgm.padFilter = audioCtx.createBiquadFilter();
+  bgm.padFilter.type = 'lowpass'; bgm.padFilter.frequency.value = 850;
+  bgm.padFilter.Q.value = 0.5;
+  bgm.padFilter.connect(bgm.gain);
+  bgm.melodyBus = audioCtx.createGain();
+  bgm.melodyBus.gain.value = 1;
+  bgm.melodyBus.connect(bgm.gain);
+  /* 轻微回声营造空间感，像风铃在远处 */
+  var delay = audioCtx.createDelay(1.5); delay.delayTime.value = 0.42;
+  var delayFilter = audioCtx.createBiquadFilter();
+  delayFilter.type = 'lowpass'; delayFilter.frequency.value = 1600;
+  var feedback = audioCtx.createGain(); feedback.gain.value = 0.3;
+  var wet = audioCtx.createGain(); wet.gain.value = 0.16;
+  bgm.melodyBus.connect(delay);
+  delay.connect(delayFilter);
+  delayFilter.connect(feedback); feedback.connect(delay);
+  delayFilter.connect(wet); wet.connect(bgm.gain);
+}
+function bgmPadNote(midi, t0){
+  [-5, 5].forEach(function(detune){
+    var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = 'sine'; osc.frequency.value = mtof(midi); osc.detune.value = detune;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.011, t0 + BGM_BAR * 0.38);
+    g.gain.linearRampToValueAtTime(0.009, t0 + BGM_BAR);
+    g.gain.linearRampToValueAtTime(0.0001, t0 + BGM_BAR + 1.4);
+    osc.connect(g); g.connect(bgm.padFilter);
+    osc.start(t0); osc.stop(t0 + BGM_BAR + 1.5);
+  });
+}
+function bgmBass(midi, t0){
+  [[midi, 0.045], [midi + 7, 0.014]].forEach(function(pair){
+    var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = 'sine'; osc.frequency.value = mtof(pair[0]);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(pair[1], t0 + 0.09);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 3.8);
+    osc.connect(g); g.connect(bgm.padFilter);
+    osc.start(t0); osc.stop(t0 + 4);
+  });
+}
+function bgmBell(midi, t0, vol){
+  [[1, 1], [2, 0.32], [3.01, 0.07]].forEach(function(partial){
+    var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = 'sine'; osc.frequency.value = mtof(midi) * partial[0];
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol * partial[1], t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.4);
+    osc.connect(g); g.connect(bgm.melodyBus);
+    osc.start(t0); osc.stop(t0 + 2.6);
+  });
+}
+function scheduleBgmBar(barIdx, t0){
+  var chord = BGM_CHORDS[barIdx % BGM_CHORDS.length];
+  var loop = Math.floor(barIdx / BGM_CHORDS.length);
+  chord.pad.forEach(function(m){ bgmPadNote(m, t0); });
+  bgmBass(chord.bass, t0);
+  chord.mel.forEach(function(note, slot){
+    if (!note) return;
+    var m = note;
+    if (loop % 2 === 1 && (slot + barIdx) % 5 === 0) m += 12; /* 隔圈轻轻上扬，避免机械重复 */
+    bgmBell(m, t0 + slot * (BGM_BAR / 8), 0.13);
+  });
+  if (barIdx % 2 === 0) bgmBell(91, t0 + BGM_BAR * 0.72, 0.018); /* 远处风铃点缀 */
+}
+function bgmTick(){
+  if (!bgm.playing || !audioCtx) return;
+  while (bgm.nextBar < audioCtx.currentTime + 0.9){
+    scheduleBgmBar(bgm.bar, bgm.nextBar);
+    bgm.nextBar += BGM_BAR;
+    bgm.bar++;
+  }
+}
+function startBgm(){
+  if (!soundOn) return;
+  ensureAudio();
+  if (!audioCtx) return;
+  initBgmNodes();
+  bgm.started = true;
+  if (bgm.playing){ applyBgmVolume(1.2); return; }
+  bgm.playing = true;
+  bgm.pausedHidden = false;
+  if (!bgm.nextBar || bgm.nextBar < audioCtx.currentTime ||
+      bgm.nextBar > audioCtx.currentTime + 1)
+    bgm.nextBar = audioCtx.currentTime + 0.08;
+  bgmTick();
+  bgm.timer = setInterval(bgmTick, 220);
+  applyBgmVolume(2.6); /* 缓缓淡入 */
+}
+function stopBgm(sec){
+  if (bgm.timer){ clearInterval(bgm.timer); bgm.timer = null; }
+  bgm.playing = false;
+  applyBgmVolume(sec || 0.8); /* 缓缓淡出 */
+}
+function setBgmDuck(on){
+  bgm.ducked = !!on;
+  if (bgm.playing) applyBgmVolume(on ? 0.5 : 1.4);
+}
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden){
+    if (bgm.playing){ bgm.pausedHidden = true; stopBgm(0.35); }
+  } else if (bgm.started && bgm.pausedHidden && soundOn){
+    startBgm();
+  }
+});
+/* 浏览器自动播放限制：首次交互才启动 BGM */
+function firstInteractStartBgm(){ if (soundOn) startBgm(); }
+window.addEventListener('pointerdown', firstInteractStartBgm, { once:true });
+window.addEventListener('keydown', firstInteractStartBgm, { once:true });
+
 var bubble = document.getElementById('bubble'), bubbleTimer = null;
 function say(text, ms){
   bubble.textContent = text;
@@ -854,11 +1140,15 @@ function allDone(){ return doneSet[1] && doneSet[2] && doneSet[3]; }
 
 /* ================= 地图通道节点 ================= */
 function nodeWidth(lv){
-  if (window.innerHeight < 620) return Math.round(parseInt(lv.wMobile, 10) * 0.84) + 'px';
-  return window.innerWidth < 640 ? lv.wMobile : lv.w;
+  var w = window.innerWidth, h = window.innerHeight;
+  if (w > h && h <= 560) /* 手机横屏：星星由小到大，尺寸按矮高度收一档 */
+    return (h <= 360 ? [64, 78, 92] : [78, 94, 112])[lv.id - 1] + 'px';
+  if (h < 620) return Math.round(parseInt(lv.wMobile, 10) * 0.84) + 'px';
+  return w < 640 ? lv.wMobile : lv.w;
 }
 function nodeYs(){
   var w = window.innerWidth, h = window.innerHeight, ar = w / Math.max(h, 1);
+  if (w > h && h <= 560) return h <= 360 ? [48, 36, 48] : [50, 37, 50]; /* 横屏避开顶栏与指引卡 */
   if (ar < 0.85) return h >= 760 ? [54, 37, 54] : [49, 33, 49];
   if (ar < 1.25 || h < 620) return [56, 40, 56];
   return [63, 45, 63];
@@ -1165,6 +1455,7 @@ function startPractice(){
   if (!practice || practice.state === 'counting' || practice.state === 'holding' ||
       practice.state === 'replaying') return;
   ensureAudio();
+  setBgmDuck(true); /* 倒数/录制期间降低 BGM，不干扰提示音 */
   var lv = practice.lv;
   practice.attempts++;
   practice.checks = [false,false,false];
@@ -1284,6 +1575,7 @@ function startRecording(){
 }
 function finishHold(){
   if (!practice) return;
+  setBgmDuck(false); /* 录制结束，BGM 缓缓回来 */
   var lv = practice.lv;
   practice.state = 'checking';
   setStep(2);
@@ -1377,6 +1669,7 @@ function appendDownloadBtn(lv){
   btns.appendChild(a);
 }
 function stopPractice(releaseCamera){
+  setBgmDuck(false);
   if (!practice) return;
   practice.timers.forEach(clearTimeout);
   cancelAnimationFrame(practice.raf);
@@ -1629,7 +1922,11 @@ var CODEX_SCRIPT = [
 '',
 '## 全屏布局',
 '- 页面占满整个浏览器窗口（100vw / 100dvh），无居中留白边框；地图背景 cover 全屏铺底，',
-'  HUD 贴顶边、指引卡贴底边、按钮贴边，适配桌面与手机横竖屏（竖屏星星上移、横屏压缩指引）。',
+'  HUD 贴顶边、指引卡贴底边、按钮贴边，适配桌面与手机横竖屏（竖屏星星上移；手机横屏矮高度下',
+'  开屏/地图/分屏跟练/拼图完整适配一屏看全，env(safe-area-inset-*) 避让刘海）。',
+'- 背景音乐：WebAudio 程序化合成五声音阶钢琴/风铃旋律 + 柔和 pad 铺底，无外部音频文件、',
+'  无版权音乐；音量低、淡入淡出无缝循环，首次点击（进入灵境）启动，右上角 ♪ 开关（aria-pressed），',
+'  切后台暂停回来恢复，跟练倒数/录制时自动降低不干扰提示音。',
 '- 右上角全屏按钮调用 requestFullscreen 进入/退出全屏；不支持时给出提示，页面本身已占满窗口。',
 '- 开屏：全屏超清场景 cover + 缓慢推近 + 星光花瓣粒子，艺术字「星舞云端 · 灵境花园」',
 '  （书法体字体栈 + 渐变描金发光 + 字距展开动画）。点「进入灵境」先有按下反馈并防重复点击，',
@@ -1680,6 +1977,8 @@ var CHATGPT_SCRIPT = [
 '- 全屏：页面占满窗口 100vw/100dvh，地图 cover 全屏，HUD/指引贴边，右上角全屏按钮 requestFullscreen。',
 '- 开屏艺术字「星舞云端 · 灵境花园」+ 进入灵境按钮；地图滚轮/双指缩放（0.7–2.5）、拖动平移，',
 '  无外部 CDN 依赖，资源本地加载，导出时内嵌/随包交付可离线打开。',
+'- 背景音乐：WebAudio 程序化五声音阶轻音乐（钢琴/风铃 + pad），微风拂过心灵感，低音量淡入循环，',
+'  首次点击启动、右上角开关、录制时自动降低；手机横屏完整适配（开屏/地图/跟练/拼图一屏看全）。',
 '- 字体超清：大号粗体中文，儿童一眼能读。'
 ].join('\n');
 var exportSheet = document.getElementById('exportSheet');
@@ -1767,12 +2066,17 @@ fullscreenBtn.addEventListener('click', function(){
 document.addEventListener('fullscreenchange', syncFullscreenBtn);
 document.addEventListener('webkitfullscreenchange', syncFullscreenBtn);
 var soundBtn = document.getElementById('soundBtn');
+function syncSoundBtn(){
+  soundBtn.classList.toggle('off', !soundOn);
+  soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  soundBtn.setAttribute('aria-label', soundOn ? '关闭背景音乐' : '开启背景音乐');
+}
 soundBtn.addEventListener('click', function(){
   ensureAudio();
   soundOn = !soundOn;
-  soundBtn.classList.toggle('off', !soundOn);
-  soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
-  if (soundOn) popSound();
+  syncSoundBtn();
+  if (soundOn){ startBgm(); popSound(); }
+  else stopBgm(0.7);
 });
 
 
@@ -1912,7 +2216,7 @@ window.addEventListener('resize', applyMap);
     entering = true;
     enterBtn.disabled = true;
     enterBtn.classList.add('pressed');  /* 先给轻微按下反馈 */
-    ensureAudio(); fanfare();
+    ensureAudio(); startBgm(); fanfare();
     var r = enterBtn.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, 34);
     /* 按下反馈停留一瞬，再用约 1.25s 缓慢推近淡出、地图同步淡入 */

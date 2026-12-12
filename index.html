@@ -46,6 +46,12 @@
   .topBtn { min-width:52px; padding:6px 15px; border-radius:22px; font-size:15px; font-weight:900;
     letter-spacing:.08em; color:#5d3f96; display:flex; align-items:center; justify-content:center; }
   .topBtn.off { opacity:.45; }
+  #soundBtn, #sfxBtn { position:relative; font-size:20px; }
+  #sfxBtn svg { width:21px; height:21px; flex:0 0 auto; }
+  #soundBtn.off::after, #sfxBtn.off::after, #splashSoundBtn.off::after {
+    content:""; position:absolute; left:18%; right:18%; top:50%; height:3px; border-radius:3px;
+    background:#c2437f; transform:rotate(-38deg); box-shadow:0 0 0 1.5px rgba(255,255,255,.9);
+    pointer-events:none; }
   #fullscreenBtn { gap:7px; }
   #fullscreenBtn svg { width:19px; height:19px; flex:0 0 auto; }
 
@@ -398,12 +404,16 @@
       bottom:calc(9px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
     #mapHint { display:none; }
     #fullscreenBtn .fsText { display:none; }
-    #hud { padding:8px 13px; gap:10px; }
-    #hud h1 { font-size:18px; letter-spacing:.14em; }
+    #topBar { gap:6px; }
+    .topBtns { gap:6px; }
+    #hud { padding:8px 10px; gap:8px; }
+    #hud h1 { font-size:16px; letter-spacing:.06em; }
     #hud p { display:none; }
-    #progress { font-size:13.5px; padding:4px 11px 4px 6px; }
-    #progress img { width:26px; height:23px; }
-    .topBtn { min-width:44px; padding:6px 10px; font-size:13.5px; border-radius:18px; }
+    #progress { font-size:12px; padding:3px 8px 3px 5px; gap:5px; }
+    #progress img { width:20px; height:18px; }
+    .topBtn { min-width:38px; padding:6px 4px; font-size:13px; border-radius:18px; }
+    #soundBtn, #sfxBtn { font-size:17px; }
+    #sfxBtn svg { width:18px; height:18px; }
     #exportBtn { display:none; }
     #mapWrap { width:100%; height:100%; }
     .node .nodeLabel { padding:4px 10px 5px; margin-top:5px; }
@@ -509,6 +519,17 @@
     0%{ transform:translateY(4vh) translateX(0) rotate(0deg); opacity:0; }
     12%{ opacity:.95; } 82%{ opacity:.8; }
     100%{ transform:translateY(-88vh) translateX(4vw) rotate(300deg); opacity:0; } }
+  #splashSoundBtn { position:absolute; z-index:4; width:54px; height:54px; border-radius:50%;
+    top:calc(14px + env(safe-area-inset-top,0px));
+    right:calc(14px + env(safe-area-inset-right,0px));
+    display:flex; align-items:center; justify-content:center;
+    font-size:26px; font-weight:900; color:#5d3f96;
+    background:rgba(250,252,255,.82); border:2px solid rgba(255,255,255,.95);
+    box-shadow:0 10px 26px rgba(85,105,190,.32), inset 0 1px 0 #fff;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    transition:opacity .6s ease; }
+  #splashSoundBtn.off { opacity:.55; }
+  #splash.leaving #splashSoundBtn { opacity:0; pointer-events:none; }
   #splashInner { position:relative; z-index:2; padding:24px 18px calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     display:flex; flex-direction:column; align-items:center; max-width:100vw; }
   #splashStar { width:clamp(92px,17vw,148px); aspect-ratio:1/0.92; object-fit:contain; padding:5px;
@@ -544,7 +565,7 @@
     border:2px solid rgba(255,255,255,.95);
     box-shadow:0 18px 42px rgba(226,78,146,.55), inset 0 2px 0 rgba(255,255,255,.75), 0 0 0 0 rgba(255,179,209,.55);
     transition:transform .18s ease, filter .18s ease;
-    animation:splashFadeUp 1.2s ease .95s both, enterPulse 2s ease-in-out 2.2s infinite; }
+    animation:enterPulse 2s ease-in-out 1.4s infinite; }
   #enterBtn.pressed { transform:scale(.95); filter:brightness(1.08) saturate(1.1); animation:none; opacity:1; }
   #enterBtn:disabled { cursor:default; }
   @keyframes enterPulse {
@@ -571,7 +592,10 @@
     .topBtn { min-width:44px; min-height:42px; padding:5px 11px; font-size:14px; border-radius:18px; }
     #exportBtn { display:none; }
     #fullscreenBtn .fsText { display:none; }
-    #soundBtn { font-size:19px; }
+    #soundBtn, #sfxBtn { font-size:19px; }
+    #splashSoundBtn { width:46px; height:46px; font-size:22px;
+      top:calc(9px + env(safe-area-inset-top,0px));
+      right:calc(10px + env(safe-area-inset-right,0px)); }
     #mapHint { display:none; }
     #bubble { top:60px; font-size:14.5px; padding:9px 16px; max-width:92vw; }
     /* 缩放按钮贴右上、避开刘海安全区，不压第 3 颗星 */
@@ -729,6 +753,7 @@ document.addEventListener('DOMContentLoaded',function(){css();fix(document);new 
       <button id="exportBtn" class="topBtn glass" aria-label="导出可用于 Codex 和 ChatGPT 的脚本">导出脚本 ↓</button>
       <button id="fullscreenBtn" class="topBtn glass" aria-label="全屏显示" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="fsText">全屏</span></button>
       <button id="soundBtn" class="topBtn glass" aria-label="关闭背景音乐" aria-pressed="true" title="背景音乐开关">♪</button>
+      <button id="sfxBtn" class="topBtn glass" aria-label="关闭按键音效" aria-pressed="true" title="按键音效开关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></button>
       <button id="infoBtn" class="topBtn glass" aria-label="玩法和关键词">?</button>
     </div>
   </div>
@@ -828,6 +853,7 @@ document.addEventListener('DOMContentLoaded',function(){css();fix(document);new 
   <div id="splashBg" aria-hidden="true"></div>
   <div id="splashVeil" aria-hidden="true"></div>
   <div id="splashFx" aria-hidden="true"></div>
+  <button id="splashSoundBtn" aria-label="关闭背景音乐" aria-pressed="true" title="背景音乐开关">♪</button>
   <div id="splashInner">
     <img id="splashStar" src="assets/a04592adc82.webp" alt="" onerror="this.onerror=null;this.src='assets/a45a8960227.png'" />
     <h1 id="splashTitle">星舞云端<span class="dotSep">·</span>灵境花园</h1>
@@ -876,13 +902,13 @@ function playVideo(){ try { var p = video.play(); if (p && p.catch) p.catch(func
 playVideo();
 video.addEventListener('canplay', playVideo);
 
-var audioCtx = null, soundOn = true;
+var audioCtx = null, bgmOn = true, sfxOn = true; /* BGM 与按键音效分开开关，互不影响 */
 function ensureAudio(){
   if (!audioCtx){ try { audioCtx = new (window.AudioContext||window.webkitAudioContext)(); } catch(e){} }
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 }
 function tone(freq, delay, dur, vol){
-  if (!audioCtx || !soundOn) return;
+  if (!audioCtx || !sfxOn) return; /* tone() 只管按键音效 */
   var t0 = audioCtx.currentTime + (delay||0);
   var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
   osc.type = 'sine'; osc.frequency.setValueAtTime(freq, t0);
@@ -900,23 +926,25 @@ function softNo(){ tone(392,0,0.25,0.09); tone(330,0.12,0.3,0.08); }
 function fanfare(){ [0,1,2,3,4].forEach(function(n){ tone(PENTA[n+2], n*0.13, 0.55, 0.16); }); }
 
 /* ================= 背景音乐：WebAudio 程序化合成（无外部音频文件） =================
-   五声音阶慢速稀疏的钢琴/风铃旋律 + 柔和 pad 铺底 + 低音根音，
-   4 小节和声循环（Cmaj9–Am9–Fmaj9–G6/9），调度器提前排音、无缝衔接，
-   像微风拂过心灵。音量低（约 0.22），淡入淡出；跟练倒数/录制时自动降低，
-   切到后台暂停、回来恢复。首次点击（进入灵境或任意首次交互）才启动。 */
-var BGM_VOL = 0.22, BGM_DUCK_VOL = 0.055, BGM_BAR = 4.8;
+   新版更轻柔：F 大调利底亚色彩，竖琴/八音盒感的稀疏单音（每小节仅 2–3 个）
+   + 极柔和的 pad 铺底 + 长低音，4 小节和声循环（Fmaj9–Dm9–Bbmaj9–Gm9），
+   每小节 7.2 秒、速度明显放慢，音量压得更低（约 0.13），微微拂过心灵、不吵。
+   淡入淡出无缝循环；跟练倒数/录制时自动降低，切到后台暂停、回来恢复。
+   浏览器限制：首次点击（封面 ♪ / 进入灵境 / 任意首次交互）后才出声。 */
+var BGM_VOL = 0.13, BGM_DUCK_VOL = 0.035, BGM_BAR = 7.2;
 var BGM_CHORDS = [
-  { bass:48, pad:[55,59,62,64], mel:[76,0,79,0,81,0,79,0] },
-  { bass:45, pad:[52,55,59,60], mel:[81,0,79,76,0,74,0,0] },
-  { bass:41, pad:[57,60,64,67], mel:[76,0,79,0,84,0,81,79] },
-  { bass:43, pad:[50,55,59,64], mel:[79,0,76,74,0,72,0,0] }
+  /* mel: [midi, 小节内位置 0–1, 力度]，音符稀疏、留白多 */
+  { bass:41, pad:[53,57,60,64], mel:[[77,0.02,1],[76,0.48,0.8],[72,0.8,0.55]] },
+  { bass:38, pad:[50,53,57,64], mel:[[74,0.1,0.9],[69,0.56,0.7]] },
+  { bass:46, pad:[53,58,62,69], mel:[[70,0.04,0.85],[77,0.52,0.75]] },
+  { bass:43, pad:[55,58,62,69], mel:[[74,0.14,0.8],[70,0.52,0.65],[67,0.82,0.5]] }
 ];
 var bgm = { started:false, playing:false, ducked:false, pausedHidden:false,
   timer:null, nextBar:0, bar:0, gain:null, padFilter:null, melodyBus:null };
 window.__bgm = bgm; /* 供验收探针读取播放状态 */
 function mtof(m){ return 440 * Math.pow(2, (m - 69) / 12); }
 function bgmTargetVol(){
-  if (!soundOn || document.hidden) return 0.0001;
+  if (!bgmOn || document.hidden) return 0.0001;
   return bgm.ducked ? BGM_DUCK_VOL : BGM_VOL;
 }
 function applyBgmVolume(sec){
@@ -934,55 +962,56 @@ function initBgmNodes(){
   bgm.gain.gain.value = 0.0001;
   bgm.gain.connect(comp);
   bgm.padFilter = audioCtx.createBiquadFilter();
-  bgm.padFilter.type = 'lowpass'; bgm.padFilter.frequency.value = 850;
+  bgm.padFilter.type = 'lowpass'; bgm.padFilter.frequency.value = 620;
   bgm.padFilter.Q.value = 0.5;
   bgm.padFilter.connect(bgm.gain);
   bgm.melodyBus = audioCtx.createGain();
   bgm.melodyBus.gain.value = 1;
   bgm.melodyBus.connect(bgm.gain);
   /* 轻微回声营造空间感，像风铃在远处 */
-  var delay = audioCtx.createDelay(1.5); delay.delayTime.value = 0.42;
+  var delay = audioCtx.createDelay(1.5); delay.delayTime.value = 0.68;
   var delayFilter = audioCtx.createBiquadFilter();
-  delayFilter.type = 'lowpass'; delayFilter.frequency.value = 1600;
-  var feedback = audioCtx.createGain(); feedback.gain.value = 0.3;
-  var wet = audioCtx.createGain(); wet.gain.value = 0.16;
+  delayFilter.type = 'lowpass'; delayFilter.frequency.value = 1200;
+  var feedback = audioCtx.createGain(); feedback.gain.value = 0.22;
+  var wet = audioCtx.createGain(); wet.gain.value = 0.12;
   bgm.melodyBus.connect(delay);
   delay.connect(delayFilter);
   delayFilter.connect(feedback); feedback.connect(delay);
   delayFilter.connect(wet); wet.connect(bgm.gain);
 }
 function bgmPadNote(midi, t0){
-  [-5, 5].forEach(function(detune){
+  [-3, 3].forEach(function(detune){
     var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
     osc.type = 'sine'; osc.frequency.value = mtof(midi); osc.detune.value = detune;
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(0.011, t0 + BGM_BAR * 0.38);
-    g.gain.linearRampToValueAtTime(0.009, t0 + BGM_BAR);
-    g.gain.linearRampToValueAtTime(0.0001, t0 + BGM_BAR + 1.4);
+    g.gain.linearRampToValueAtTime(0.0075, t0 + BGM_BAR * 0.42);
+    g.gain.linearRampToValueAtTime(0.006, t0 + BGM_BAR);
+    g.gain.linearRampToValueAtTime(0.0001, t0 + BGM_BAR + 2.2);
     osc.connect(g); g.connect(bgm.padFilter);
-    osc.start(t0); osc.stop(t0 + BGM_BAR + 1.5);
+    osc.start(t0); osc.stop(t0 + BGM_BAR + 2.3);
   });
 }
 function bgmBass(midi, t0){
-  [[midi, 0.045], [midi + 7, 0.014]].forEach(function(pair){
+  [[midi, 0.032], [midi + 7, 0.009]].forEach(function(pair){
     var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
     osc.type = 'sine'; osc.frequency.value = mtof(pair[0]);
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(pair[1], t0 + 0.09);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 3.8);
+    g.gain.exponentialRampToValueAtTime(pair[1], t0 + 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + BGM_BAR * 0.92);
     osc.connect(g); g.connect(bgm.padFilter);
-    osc.start(t0); osc.stop(t0 + 4);
+    osc.start(t0); osc.stop(t0 + BGM_BAR);
   });
 }
 function bgmBell(midi, t0, vol){
-  [[1, 1], [2, 0.32], [3.01, 0.07]].forEach(function(partial){
+  /* 竖琴/八音盒感：基音柔和起音、长尾衰减，泛音极弱，不刺耳 */
+  [[1, 1, 'triangle'], [2, 0.18, 'sine'], [3.98, 0.035, 'sine']].forEach(function(partial){
     var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-    osc.type = 'sine'; osc.frequency.value = mtof(midi) * partial[0];
+    osc.type = partial[2]; osc.frequency.value = mtof(midi) * partial[0];
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(vol * partial[1], t0 + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.4);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * partial[1]), t0 + 0.035);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 3.8);
     osc.connect(g); g.connect(bgm.melodyBus);
-    osc.start(t0); osc.stop(t0 + 2.6);
+    osc.start(t0); osc.stop(t0 + 4);
   });
 }
 function scheduleBgmBar(barIdx, t0){
@@ -990,13 +1019,17 @@ function scheduleBgmBar(barIdx, t0){
   var loop = Math.floor(barIdx / BGM_CHORDS.length);
   chord.pad.forEach(function(m){ bgmPadNote(m, t0); });
   bgmBass(chord.bass, t0);
-  chord.mel.forEach(function(note, slot){
-    if (!note) return;
-    var m = note;
-    if (loop % 2 === 1 && (slot + barIdx) % 5 === 0) m += 12; /* 隔圈轻轻上扬，避免机械重复 */
-    bgmBell(m, t0 + slot * (BGM_BAR / 8), 0.13);
+  chord.mel.forEach(function(note){
+    /* 隔一圈把最后一个音轻轻抬高八度，避免机械重复，但仍稀疏 */
+    var m = note[0] + ((loop % 2 === 1 && note[1] > 0.75) ? 12 : 0);
+    bgmBell(m, t0 + note[1] * BGM_BAR, 0.085 * note[2]);
   });
-  if (barIdx % 2 === 0) bgmBell(91, t0 + BGM_BAR * 0.72, 0.018); /* 远处风铃点缀 */
+  /* 偶尔一串极轻的竖琴上行琶音，像微风拂过（隔圈、仅第 1/3 小节） */
+  if (loop % 2 === 1 && barIdx % 2 === 0){
+    chord.pad.forEach(function(m, i){
+      bgmBell(m + 12, t0 + BGM_BAR * 0.62 + i * 0.24, 0.028);
+    });
+  }
 }
 function bgmTick(){
   if (!bgm.playing || !audioCtx) return;
@@ -1007,7 +1040,7 @@ function bgmTick(){
   }
 }
 function startBgm(){
-  if (!soundOn) return;
+  if (!bgmOn) return;
   ensureAudio();
   if (!audioCtx) return;
   initBgmNodes();
@@ -1020,7 +1053,7 @@ function startBgm(){
     bgm.nextBar = audioCtx.currentTime + 0.08;
   bgmTick();
   bgm.timer = setInterval(bgmTick, 220);
-  applyBgmVolume(2.6); /* 缓缓淡入 */
+  applyBgmVolume(3.4); /* 缓缓淡入 */
 }
 function stopBgm(sec){
   if (bgm.timer){ clearInterval(bgm.timer); bgm.timer = null; }
@@ -1034,14 +1067,22 @@ function setBgmDuck(on){
 document.addEventListener('visibilitychange', function(){
   if (document.hidden){
     if (bgm.playing){ bgm.pausedHidden = true; stopBgm(0.35); }
-  } else if (bgm.started && bgm.pausedHidden && soundOn){
+  } else if (bgm.started && bgm.pausedHidden && bgmOn){
     startBgm();
   }
 });
-/* 浏览器自动播放限制：首次交互才启动 BGM */
-function firstInteractStartBgm(){ if (soundOn) startBgm(); }
-window.addEventListener('pointerdown', firstInteractStartBgm, { once:true });
-window.addEventListener('keydown', firstInteractStartBgm, { once:true });
+/* 浏览器自动播放限制：首次交互才启动 BGM；点开关本身不触发（由开关逻辑处理） */
+function firstInteractStartBgm(e){
+  if (e && e.target && e.target.closest &&
+      e.target.closest('#splashSoundBtn, #soundBtn, #sfxBtn')) return;
+  if (bgmOn) startBgm();
+  window.removeEventListener('pointerdown', firstInteractStartBgm);
+  window.removeEventListener('keydown', firstInteractStartBgm);
+}
+window.addEventListener('pointerdown', firstInteractStartBgm);
+window.addEventListener('keydown', firstInteractStartBgm);
+window.__audioState = function(){ return { bgmOn:bgmOn, sfxOn:sfxOn,
+  bgmStarted:bgm.started, bgmPlaying:bgm.playing }; };
 
 var bubble = document.getElementById('bubble'), bubbleTimer = null;
 function say(text, ms){
@@ -1924,8 +1965,9 @@ var CODEX_SCRIPT = [
 '- 页面占满整个浏览器窗口（100vw / 100dvh），无居中留白边框；地图背景 cover 全屏铺底，',
 '  HUD 贴顶边、指引卡贴底边、按钮贴边，适配桌面与手机横竖屏（竖屏星星上移；手机横屏矮高度下',
 '  开屏/地图/分屏跟练/拼图完整适配一屏看全，env(safe-area-inset-*) 避让刘海）。',
-'- 背景音乐：WebAudio 程序化合成五声音阶钢琴/风铃旋律 + 柔和 pad 铺底，无外部音频文件、',
-'  无版权音乐；音量低、淡入淡出无缝循环，首次点击（进入灵境）启动，右上角 ♪ 开关（aria-pressed），',
+'- 背景音乐：WebAudio 程序化合成竖琴/八音盒感稀疏旋律 + 极柔和 pad 铺底，无外部音频文件、',
+'  无版权音乐；速度慢、音量低、淡入淡出无缝循环，首次点击后出声；封面右上角 ♪ 与游戏内顶栏 ♪',
+'  同步开关 BGM，顶栏另有独立的按键音效开关，两个开关互不影响（aria-pressed 同步）；',
 '  切后台暂停回来恢复，跟练倒数/录制时自动降低不干扰提示音。',
 '- 右上角全屏按钮调用 requestFullscreen 进入/退出全屏；不支持时给出提示，页面本身已占满窗口。',
 '- 开屏：全屏超清场景 cover + 缓慢推近 + 星光花瓣粒子，艺术字「星舞云端 · 灵境花园」',
@@ -1977,8 +2019,9 @@ var CHATGPT_SCRIPT = [
 '- 全屏：页面占满窗口 100vw/100dvh，地图 cover 全屏，HUD/指引贴边，右上角全屏按钮 requestFullscreen。',
 '- 开屏艺术字「星舞云端 · 灵境花园」+ 进入灵境按钮；地图滚轮/双指缩放（0.7–2.5）、拖动平移，',
 '  无外部 CDN 依赖，资源本地加载，导出时内嵌/随包交付可离线打开。',
-'- 背景音乐：WebAudio 程序化五声音阶轻音乐（钢琴/风铃 + pad），微风拂过心灵感，低音量淡入循环，',
-'  首次点击启动、右上角开关、录制时自动降低；手机横屏完整适配（开屏/地图/跟练/拼图一屏看全）。',
+'- 背景音乐：WebAudio 程序化竖琴/八音盒感轻音乐（稀疏单音 + 柔和 pad），微风拂过心灵感，',
+'  低音量淡入循环，首次点击后出声；封面 ♪ 与游戏内 ♪ 同步开关 BGM，按键音效另有独立开关互不影响，',
+'  录制时自动降低；手机横屏完整适配（开屏/地图/跟练/拼图一屏看全）。',
 '- 字体超清：大号粗体中文，儿童一眼能读。'
 ].join('\n');
 var exportSheet = document.getElementById('exportSheet');
@@ -2065,19 +2108,42 @@ fullscreenBtn.addEventListener('click', function(){
 });
 document.addEventListener('fullscreenchange', syncFullscreenBtn);
 document.addEventListener('webkitfullscreenchange', syncFullscreenBtn);
+/* BGM 开关（封面 ♪ 与游戏内顶栏 ♪ 同步）与按键音效开关（🔔 形图标）互相独立 */
 var soundBtn = document.getElementById('soundBtn');
-function syncSoundBtn(){
-  soundBtn.classList.toggle('off', !soundOn);
-  soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
-  soundBtn.setAttribute('aria-label', soundOn ? '关闭背景音乐' : '开启背景音乐');
+var splashSoundBtn = document.getElementById('splashSoundBtn');
+var sfxBtn = document.getElementById('sfxBtn');
+function syncBgmBtns(){
+  [soundBtn, splashSoundBtn].forEach(function(btn){
+    if (!btn) return;
+    btn.classList.toggle('off', !bgmOn);
+    btn.setAttribute('aria-pressed', bgmOn ? 'true' : 'false');
+    btn.setAttribute('aria-label', bgmOn ? '关闭背景音乐' : '开启背景音乐');
+  });
 }
-soundBtn.addEventListener('click', function(){
+function syncSfxBtn(){
+  sfxBtn.classList.toggle('off', !sfxOn);
+  sfxBtn.setAttribute('aria-pressed', sfxOn ? 'true' : 'false');
+  sfxBtn.setAttribute('aria-label', sfxOn ? '关闭按键音效' : '开启按键音效');
+}
+function toggleBgm(){
   ensureAudio();
-  soundOn = !soundOn;
-  syncSoundBtn();
-  if (soundOn){ startBgm(); popSound(); }
-  else stopBgm(0.7);
+  /* 还没出过声时（封面首次点 ♪）先把音乐打开听见，再点才是关 */
+  if (bgmOn && !bgm.started){ startBgm(); syncBgmBtns(); return; }
+  bgmOn = !bgmOn;
+  syncBgmBtns();
+  if (bgmOn) startBgm(); else stopBgm(0.9);
+}
+soundBtn.addEventListener('click', toggleBgm);
+splashSoundBtn.addEventListener('click', function(e){
+  e.stopPropagation(); toggleBgm();
 });
+sfxBtn.addEventListener('click', function(){
+  ensureAudio();
+  sfxOn = !sfxOn;
+  syncSfxBtn();
+  if (sfxOn) popSound(); /* 打开时给一声确认；关 BGM/关音效互不影响 */
+});
+syncBgmBtns(); syncSfxBtn();
 
 
 /* ================= 地图缩放 / 平移（滚轮·双指·拖动） ================= */
